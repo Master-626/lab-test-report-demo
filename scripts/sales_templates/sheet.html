@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>$title</title>
+<style>
+@page {size: A4; margin: 0}
+* {box-sizing: border-box; margin:0; padding:0}
+body {width:210mm; color:#142f4c; font:15px/1.65 "Noto Sans CJK SC",sans-serif; -webkit-print-color-adjust:exact}
+header {position:relative; background:#122f49; padding:35px 45px 36px; border-bottom:5px solid #21b69e; color:white}
+header p {font-size:16px; color:#d7e7f2}
+header .audience {font-weight:700; color:#76e1cd; font-size:14px; letter-spacing:1.7px}
+header svg {position:absolute; width:158px; height:100px; right:36px; top:35px}
+h1 {font-size:36px; margin:10px 0 4px; letter-spacing:-.8px}
+main {padding:29px 45px 0}
+h2 {font-size:21px; margin:0 0 12px; line-height:1.4; letter-spacing:.2px}
+h2 span {color:#008379; margin-right:14px; font-size:15px; vertical-align:2px; font-family:Carlito,sans-serif}
+.actions > div {display:flex; align-items:baseline; gap:25px; padding:13px 0; border-bottom:1px solid #d5e3e9}
+.actions > div:first-child {border-top:1px solid #d5e3e9}
+.actions b {font-size:16px; color:#006f68; flex-shrink:0}
+.actions p {font-size:14.5px; color:#304e63}
+.terms {display:flex; align-items:baseline; justify-content:space-between; margin-top:31px}
+.terms p {font-size:13px; color:#486479}
+.plans {display:grid; grid-template-columns:1fr 1fr; gap:18px}
+article {border:1.2px solid #d1e1e7; border-top:4px solid #48657d; padding:20px 20px 21px; background:#f6f9fb}
+article.plus {background:#ecf9f5; border-color:#b3e0d4; border-top-color:#008379}
+h3 {font-size:20px; line-height:1.1; display:flex; justify-content:space-between; align-items:center}
+h3 strong {font:bold 40px/1.1 Carlito,"Noto Sans CJK SC"; letter-spacing:-1.5px}
+.plus h3 {color:#006a61}
+article p {font-weight:700; font-size:14px; color:#375168; padding:4px 0 12px; margin-bottom:14px; border-bottom:1px solid #c9dfe1}
+li {list-style:none; padding-left:14px; position:relative; font-size:14px; line-height:1.8; margin-top:5px}
+li::before {content:""; position:absolute; left:0; top:.72em; width:5px; height:5px; background:#0b9382}
+.info {display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:33px; padding:24px 0 0; border-top:1px solid #d5e3e9}
+.info h2 {font-size:19px}
+.info p {font-size:14px; color:#304e63; line-height:2}
+.info li {color:#304e63}
+aside {margin-top:38px; padding:15px; background:#f0f5f8; font-size:14px; border-left:4px solid #008379}
+aside b {color:#006960; margin-right:12px}
+footer {position:absolute; bottom:0; left:0; width:210mm; padding:21px 45px; display:flex; align-items:center; justify-content:space-between;
+background:#122f49; color:white; font-weight:700; font-size:17px}
+footer span {color:#76e1cd; font:700 14px Carlito; letter-spacing:1.5px}
+</style>
+<header><p class="audience">$audience</p><h1>$title</h1><p>$intro</p>$waveform</header>
+<main>
+<h2><span>01</span>$actions_title</h2><div class="actions">$actions</div>
+<div class="terms"><h2><span>02</span>$plans_title</h2><p>$terms</p></div>
+<div class="plans">$plans</div>
+<div class="info">
+<section><h2><span>03</span>$inputs_title</h2><ul>$inputs</ul></section>
+<section><h2><span>04</span>$privacy_title</h2><p>$privacy</p></section>
+</div><aside><b>$tag</b>$example</aside></main>
+<footer>$contact<span>CSV &nbsp; / &nbsp; XLSX &nbsp; → &nbsp; DOCX &nbsp; / &nbsp; PDF</span></footer>
+</html>

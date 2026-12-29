@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<style>
+* {box-sizing:border-box; margin:0}
+body {font:21px "Noto Sans CJK SC"; color:#20384b; background:#fff}
+header {padding:29px 36px 25px; display:flex; justify-content:space-between; align-items:center}
+header b {font-size:25px}
+header small {font-size:18px; color:#52677a}
+table {border-collapse:collapse; table-layout:fixed; width:100%; font:20px "Noto Sans CJK SC",sans-serif}
+td,th {height:42px; border:1px solid #d4dce2; padding:0 15px; text-align:left; white-space:nowrap}
+th {background:#e9eef2; text-align:center; font-size:18px; color:#566675; font-weight:400}
+th:first-child {width:68px}
+td:nth-child(2), th:nth-child(2) {width:314px}
+td:nth-child(3), th:nth-child(3) {width:224px}
+.head td {background:#e1eaf2; font-weight:700}
+.duplicate td {background:#fff0d7; color:#8d5112}
+.blank td {background:repeating-linear-gradient(-45deg,#f3f5f6,#f3f5f6 6px,#fafbfc 6px,#fafbfc 12px)}
+.error td:last-child {background:#ffe4e2; color:#aa273c; font-weight:bold}
+footer {margin:27px 33px 0; font-size:19px; color:#536c7e; display:flex; justify-content:space-between}
+footer span {display:flex; gap:12px; align-items:center}
+footer i {width:24px; height:20px; display:block; border:1px solid #e1c7a3; background:#fff0d7}
+footer .red {background:#ffe4e2; border-color:#f5c0bb}
+footer .gray {background:#f0f2f3; border-color:#d4dce2}
+</style>
+<header><b>$name</b><small>$kind &nbsp; / &nbsp; 原始导出节选</small></header>
+<table><tr><th></th><th>A</th><th>B</th><th>C</th></tr>$rows</table>
+<footer><span><i></i>重复记录</span><span><i class="gray"></i>空行</span><span><i class="red"></i>缺失或无效</span><span>合成数据 &nbsp;·&nbsp; 高亮为演示标注</span></footer>
+</html>

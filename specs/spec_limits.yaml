@@ -1,0 +1,40 @@
+limits:
+- parameter: resistance
+  unit: Ω
+  lsl: 9900
+  usl: 10100
+  target: 10000
+  name_zh: 电阻
+  name_en: Resistance
+- parameter: capacitance
+  unit: nF
+  lsl: 95
+  usl: 105
+  target: 100
+  name_zh: 电容
+  name_en: Capacitance
+- parameter: gain
+  unit: dB
+  lsl: 19
+  usl: 21
+  target: 20
+  name_zh: 通带增益
+  name_en: Passband gain
+  min_hz: 100
+  max_hz: 10000
+- parameter: gain
+  unit: dB
+  lsl: -65
+  usl: -15
+  target: -40
+  name_zh: 阻带增益
+  name_en: Stopband gain
+  min_hz: 100000
+  max_hz: 1000000
+- parameter: drift
+  unit: mV
+  lsl: -8
+  usl: 8
+  target: 0
+  name_zh: 电压漂移
+  name_en: Voltage drift
