@@ -18,7 +18,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13"]
     env:
-      PYTHONUTF8: "1"
+      PYTHONUTF8: ${{ matrix.os == 'ubuntu-latest' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,6 +33,14 @@ jobs:
             libreoffice-writer fonts-noto-cjk fonts-crosextra-carlito poppler-utils
           command -v soffice
           command -v pdftotext
+
+      - name: Use Poppler for UTF-8 PDF text on Windows
+        if: runner.os == 'Windows'
+        run: |
+          choco install poppler -y --no-progress
+          $pdf = Get-ChildItem "$env:ChocolateyInstall\lib\poppler" -Recurse -Filter pdftotext.exe
+          if (-not $pdf) { throw "Poppler's pdftotext.exe was not found" }
+          $pdf.DirectoryName >> $env:GITHUB_PATH
 
       - name: Install Python dependencies
         run: python -m pip install -e ".[gui,test]"
@@ -53,6 +61,9 @@ jobs:
       # converting the reference files for the Windows byte-for-byte test.
       - name: Run Windows tests against the original samples
         if: runner.os == 'Windows'
+        # These tests write Chinese CSV fixtures using Python's default encoding.
+        env:
+          PYTHONUTF8: "1"
         run: python -m pytest -q --deselect=tests/test_analysis.py::test_reproducible_files_and_equivalent_limits
 
       - name: Match Windows line endings and ZIP metadata in the reference files
@@ -63,7 +74,7 @@ jobs:
           from zipfile import ZipFile, ZipInfo
 
           spec = Path("specs/spec_limits.yaml")
-          spec.write_text(spec.read_text())
+          spec.write_text(spec.read_text(encoding="utf-8"), encoding="utf-8")
           for path in (Path("sample_inputs/05_batch.xlsx"), Path("specs/spec_limits.xlsx")):
               native = ZipInfo.from_file(path)
               with ZipFile(path) as source:
