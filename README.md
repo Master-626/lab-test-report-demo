@@ -1,8 +1,29 @@
 # CSV / Excel 测试报告自动化
 
+[![CI](https://github.com/Master-626/lab-test-report-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Master-626/lab-test-report-demo/actions/workflows/ci.yml)
+
 本地演示从仪器导出文件、规格限到中英文实验报告的流程。四类电子测试全部使用固定种子生成的合成数据。可以直接向实验室、QA 团队或电子类研究生展示，无需接入外部服务。
 
 [服务单页](sales/service_sheet_zh.pdf) · [中文报告](sales/sample_reports/zh/report_zh.pdf) · [英文报告](sales/sample_reports/en/report_en.pdf) · [可筛选的 Excel 报告](sales/sample_reports/zh/report_zh.xlsx)
+
+## 定制服务：交付范围与适用场景
+
+定制服务面向实验室、QA 团队和电子类研究生，适用于电阻、电容的来料或批次检验、增益扫频和温度循环漂移测试。需要在实验报告中列出可追溯的超限明细时，可按文件和行号回查原始读数。
+
+- **数据清洗与单位统一** 识别中英文表头，去除空行与重复记录，标记缺失值和解析异常。
+- **按规格限判定** 逐点核对上下限，汇总良率、均值、样本标准差、Cp 和 Cpk。
+- **图表与超限明细** 按测试类型绘制趋势图、直方图、增益扫频曲线和温度循环曲线。每个超限点都标明原始文件和行号，Excel 数据另列工作表名。
+
+| 方案 | 交付周期 | 数据范围 | 交付内容 |
+| --- | --- | --- | --- |
+| 试用单 · ¥399 | 24 小时内 | 1 份数据文件，最多 3 个参数 | 中文或英文报告 1 份，提供 Word 与 PDF，含结果表和图表 |
+| 标准单 · ¥699 | 2-3 个工作日 | 最多 10 个文件，最多 20 个参数 | 中英文双语 Word、Excel、PDF 报告，另含清洗数据、独立 PNG 图表及 1 次修改 |
+
+**请提供** 仪器导出的 CSV / XLSX 文件、规格限、目标值、单位和报告语言。扫频请注明频段。报告模板偏好或 Logo 可选。交付周期从数据、规格及报告要求确认后起算。
+
+**演示范围** 当前演示覆盖电阻、电容、增益和电压漂移四类参数与双侧规格。其他参数、复杂多级表头、单独单位列、日期型时间戳、旧版 XLS、未缓存公式及客户自有报告模板需另行适配。
+
+请通过本仓库的 [GitHub Issues](https://github.com/Master-626/lab-test-report-demo/issues) 联系。公开留言只需描述需求，请勿上传原始数据。提供文件前请移除个人身份及无关敏感信息。文件在本地处理，仅用于本次交付，不作公开展示。
 
 ![左侧为带混合单位、重复值和空行的电阻 CSV，右侧为合并五个文件后的中文报告摘要](sales/screenshots/before_after.png)
 
@@ -122,4 +143,8 @@ limits:
 - 核心依赖与控制台入口在 `pyproject.toml`。项目使用 Python 3.11+。安装依赖：`python -m pip install -e '.[gui,test,sales]'`。
 - 中文图表推荐系统 Noto Sans CJK SC，报告用 Carlito 与 Noto Sans CJK SC。可用 `fc-match "Noto Sans CJK SC"` 检查实际字体。LibreOffice 的 `soffice` 不可用时跳过 PDF 并提示，其他文件照常生成。
 - 销售材料构建另需 LibreOffice、Google Chrome 或 Chromium 与 Poppler 的 `pdftoppm`、`pdftotext`。脚本校验合成样例摘要后复制报告，用本地无头 Chrome 渲染 HTML 和 Markdown 单页，用 PDF 实际页面导出截图。更换联系方式时保留单页 Markdown 的段落结构。
-- 当前演示覆盖表中四类参数与双侧规格。其他参数、复杂多级表头、单独单位列、日期型时间戳、旧版 XLS、未缓存公式及客户自有报告模板需要另行适配。销售单页列出的是服务范围。Excel 嵌图和汇总是本次导出快照，改动数据或规格后请重新生成。
+- Excel 嵌图和汇总是本次导出快照，改动数据或规格后请重新生成。
+
+## 相关项目
+
+[batch-diff](https://github.com/Master-626/batch-diff) 用于对比两批设备的测试 CSV，可直接查看[在线演示](https://master-626.github.io/batch-diff/demo/)。
