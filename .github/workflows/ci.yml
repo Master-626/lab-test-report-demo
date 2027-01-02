@@ -1,0 +1,90 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      PYTHONUTF8: ${{ matrix.os == 'ubuntu-latest' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install PDF tools and report fonts
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer fonts-noto-cjk fonts-crosextra-carlito poppler-utils
+          command -v soffice
+          command -v pdftotext
+
+      - name: Use Poppler for UTF-8 PDF text on Windows
+        if: runner.os == 'Windows'
+        run: |
+          choco install poppler -y --no-progress
+          $pdf = Get-ChildItem "$env:ChocolateyInstall\lib\poppler" -Recurse -Filter pdftotext.exe
+          if (-not $pdf) { throw "Poppler's pdftotext.exe was not found" }
+          $pdf.DirectoryName >> $env:GITHUB_PATH
+
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[gui,test]"
+
+      - name: Install the Chinese chart font for Matplotlib
+        if: runner.os == 'Windows'
+        run: |
+          $data = python -c "import matplotlib; print(matplotlib.get_data_path())"
+          $font = "NotoSansCJKsc-Regular.otf"
+          $url = "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/$font"
+          Invoke-WebRequest -Uri $url -OutFile "$data/fonts/ttf/$font" -MaximumRetryCount 3
+
+      - name: Run tests on Linux
+        if: runner.os == 'Linux'
+        run: python -m pytest -q
+
+      # Report IDs depend on the original sample bytes. Run those checks before
+      # converting the reference files for the Windows byte-for-byte test.
+      - name: Run Windows tests against the original samples
+        if: runner.os == 'Windows'
+        # These tests write Chinese CSV fixtures using Python's default encoding.
+        env:
+          PYTHONUTF8: "1"
+        run: python -m pytest -q --deselect=tests/test_analysis.py::test_reproducible_files_and_equivalent_limits
+
+      - name: Match Windows line endings and ZIP metadata in the reference files
+        if: runner.os == 'Windows'
+        shell: python
+        run: |
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo
+
+          spec = Path("specs/spec_limits.yaml")
+          spec.write_text(spec.read_text(encoding="utf-8"), encoding="utf-8")
+          for path in (Path("sample_inputs/05_batch.xlsx"), Path("specs/spec_limits.xlsx")):
+              native = ZipInfo.from_file(path)
+              with ZipFile(path) as source:
+                  parts = [(info, source.read(info)) for info in source.infolist()]
+              with ZipFile(path, "w") as target:
+                  for info, xml in parts:
+                      info.create_system = native.create_system
+                      info.external_attr = native.external_attr
+                      target.writestr(info, xml.replace(b"\n", b"\r\n"))
+
+      - name: Check sample reproducibility on Windows
+        if: runner.os == 'Windows'
+        run: python -m pytest -q tests/test_analysis.py::test_reproducible_files_and_equivalent_limits
